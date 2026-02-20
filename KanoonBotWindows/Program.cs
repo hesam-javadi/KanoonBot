@@ -14,7 +14,7 @@ namespace KanoonBotWindows
             // see https://aka.ms/applicationconfiguration.
             CultureInfo.CurrentCulture = new CultureInfo("fa");
             ApplicationConfiguration.Initialize();
-            Application.Run(new StartWindows());
+            Application.Run(new MainMenu());
         }
     }
 }

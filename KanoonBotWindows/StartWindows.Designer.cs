@@ -1,4 +1,4 @@
-﻿namespace KanoonBotWindows
+namespace KanoonBotWindows
 {
     partial class StartWindows
     {
@@ -130,6 +130,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "شروع";
             Load += Form1_Load;
+            FormClosing += StartWindows_FormClosing;
             ResumeLayout(false);
             PerformLayout();
         }

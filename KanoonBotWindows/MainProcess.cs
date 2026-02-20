@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -22,11 +22,11 @@ namespace KanoonBotWindows
         private readonly ILogger _logger = LoggerConfig.Logger;
         private CancellationTokenSource _cancellationToken;
         private List<KeyValuePair<string, string>> _unsuccessfulLinks = [];
-        private StartWindows _startWindows;
+        private MainMenu _mainMenu;
         private DateTime _fromDateTime;
         private DateTime _toDateTime;
 
-        public MainProcess(string searchText, DateTime fromDateTime, DateTime toDateTime, StartWindows startWindows)
+        public MainProcess(string searchText, DateTime fromDateTime, DateTime toDateTime, MainMenu mainMenu)
         {
             InitializeComponent();
             _searchText = searchText;
@@ -36,7 +36,7 @@ namespace KanoonBotWindows
             };
             _results = new List<Result>();
             _cancellationToken = new CancellationTokenSource();
-            _startWindows = startWindows;
+            _mainMenu = mainMenu;
             _fromDateTime = fromDateTime;
             _toDateTime = toDateTime;
         }
@@ -100,9 +100,9 @@ namespace KanoonBotWindows
                 this.Close();
 
                 if (result == DialogResult.Yes)
-                    _startWindows.Show();
+                    _mainMenu.Show();
                 else
-                    _startWindows.Close();
+                    _mainMenu.Close();
             }
             catch (OperationCanceledException)
             {
@@ -249,7 +249,7 @@ namespace KanoonBotWindows
                         firstTime = false;
                         if (result != DialogResult.Yes)
                         {
-                            _startWindows.Show();
+                            _mainMenu.Show();
                             await _cancellationToken.CancelAsync();
                             this.Close();
                         }
@@ -508,7 +508,7 @@ namespace KanoonBotWindows
                         firstTime = false;
                         if (result != DialogResult.Yes)
                         {
-                            _startWindows.Show();
+                            _mainMenu.Show();
                             await _cancellationToken.CancelAsync();
                             this.Close();
                         }
@@ -580,7 +580,7 @@ namespace KanoonBotWindows
             if (MessageBox.Show("آیا از لغو عملیات اطمینان دارید؟", "لغو عملیات", MessageBoxButtons.YesNo,
                     MessageBoxIcon.Asterisk) == DialogResult.Yes)
             {
-                _startWindows.Show();
+                _mainMenu.Show();
                 await _cancellationToken.CancelAsync();
                 this.Close();
             }

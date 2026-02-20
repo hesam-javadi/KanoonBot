@@ -1,12 +1,15 @@
-﻿using System.Globalization;
+using System.Globalization;
 
 namespace KanoonBotWindows
 {
     public partial class StartWindows : Form
     {
-        public StartWindows()
+        private MainMenu _mainMenu;
+
+        public StartWindows(MainMenu mainMenu)
         {
             InitializeComponent();
+            _mainMenu = mainMenu;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -44,7 +47,7 @@ namespace KanoonBotWindows
                     "مقدار نادرست", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            MainProcess mainProcess = new MainProcess(searchText.Text, fromDate, toDate, this);
+            MainProcess mainProcess = new MainProcess(searchText.Text, fromDate, toDate, _mainMenu);
             mainProcess.Show();
             searchText.Text = "";
             FromDate.Text = "";
@@ -68,6 +71,14 @@ namespace KanoonBotWindows
         private void label2_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void StartWindows_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (_mainMenu != null && !_mainMenu.IsDisposed)
+            {
+                _mainMenu.Show();
+            }
         }
     }
 }
